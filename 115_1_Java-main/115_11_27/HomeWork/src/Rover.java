@@ -75,8 +75,7 @@ public class Rover {
     // explore：探索。用 spendEnergy 扣 6 格，成功才加樣本並計一次行動；能源不足回「能源不足」。
     private String explore() {
         if (!spendEnergy(6)) { return "能源不足"; }
-        // TODO 1：改用 exploreYield() 取得產量，保留其餘流程。
-        addSamples(2);
+        addSamples(exploreYield());
         countAction();
         return "成功";
     }
